@@ -9,6 +9,13 @@
 
   <title>富樫デジタルスタンプラリー</title>
 
+　<!-- ★ここから追加 -->
+　<!-- 丸ゴシック系フォント -->
+　<link rel="preconnect" href="https://fonts.googleapis.com">
+　<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+　<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+　<!-- ★ここまで追加 -->
+
   <!-- 二次元バーコード読み取り -->
   <script src="https://unpkg.com/html5-qrcode"></script>
 
@@ -51,7 +58,11 @@
     body {
       min-height: 100vh;
       margin: 0;
-      font-family: "Inter", "Noto Sans JP", sans-serif;
+    font-family:
+      "M PLUS Rounded 1c",
+      "Hiragino Maru Gothic ProN",
+      "Yu Gothic",
+      sans-serif;
       background:
         radial-gradient(circle at 8% 8%, #dbeafe 0, transparent 28%),
         var(--bg);
@@ -450,6 +461,30 @@
         height: 26px;
       }
     }
+　　　/* 全体の文字サイズを少し大きくする */
+body {
+  font-size: 16px;
+}
+
+header h1 {
+  font-size: 1.15rem;
+}
+
+.card h2 {
+  font-size: 1.35rem;
+}
+
+.card p {
+  font-size: 1rem;
+}
+
+button {
+  font-size: 1rem;
+}
+
+.message {
+  font-size: 0.95rem;
+}
   </style>
 </head>
 
