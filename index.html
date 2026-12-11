@@ -19,7 +19,10 @@
 <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
 
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
 
 :root{
 --primary:#2563eb;
@@ -38,9 +41,14 @@
 --radius-lg:24px;
 }
 
-html{min-height:100%;background:var(--bg)}
+html{
+min-height:100%;
+background:var(--bg);
+}
+
 body{
-min-height:100vh;margin:0;
+min-height:100vh;
+margin:0;
 font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
 font-size:16px;
 background:radial-gradient(circle at 8% 8%,#dbeafe 0,transparent 28%),var(--bg);
@@ -48,18 +56,36 @@ color:var(--text-main);
 }
 
 header{
-position:sticky;top:0;z-index:1000;
-padding:16px;color:var(--text-main);
-text-align:center;background:rgb(255 255 255 / 90%);
+position:sticky;
+top:0;
+z-index:1000;
+padding:16px;
+color:var(--text-main);
+text-align:center;
+background:rgb(255 255 255 / 90%);
 border-bottom:1px solid var(--border);
 box-shadow:var(--shadow-sm);
 backdrop-filter:blur(14px);
 }
-header h1{margin:0;font-size:1.15rem;font-weight:800}
 
-main{width:100%;max-width:540px;margin:0 auto;padding:20px 16px 120px}
+header h1{
+margin:0;
+font-size:1.15rem;
+font-weight:800;
+}
+
+main{
+width:100%;
+max-width:540px;
+margin:0 auto;
+padding:20px 16px 120px;
+}
+
 .screen{display:none}
-.screen.active{display:block;animation:screenAppear .24s ease-out}
+.screen.active{
+display:block;
+animation:screenAppear .24s ease-out;
+}
 
 @keyframes screenAppear{
 from{opacity:0;transform:translateY(6px)}
@@ -67,112 +93,278 @@ to{opacity:1;transform:translateY(0)}
 }
 
 .card{
-width:100%;margin:0 auto 16px;padding:25px 20px;
-background:var(--surface);border:1px solid var(--border);
-border-radius:var(--radius-lg);box-shadow:var(--shadow-md);
+width:100%;
+margin:0 auto 16px;
+padding:25px 20px;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:var(--radius-lg);
+box-shadow:var(--shadow-md);
 }
-.card h2{margin:0 0 12px;font-size:1.35rem;font-weight:800}
-.card p{color:var(--text-sub);line-height:1.75;font-size:1rem}
+
+.card h2{
+margin:0 0 12px;
+font-size:1.35rem;
+font-weight:800;
+}
+
+.card p{
+color:var(--text-sub);
+line-height:1.75;
+font-size:1rem;
+}
 
 button{
-min-height:46px;margin:6px 0;padding:12px 16px;
-border:1px solid transparent;border-radius:14px;
-background:var(--primary);color:white;
-font-size:1rem;font-weight:700;cursor:pointer;
+min-height:46px;
+margin:6px 0;
+padding:12px 16px;
+border:1px solid transparent;
+border-radius:14px;
+background:var(--primary);
+color:white;
+font-size:1rem;
+font-weight:700;
+cursor:pointer;
 box-shadow:0 3px 8px rgb(37 99 235 / .16);
 }
+
 button:hover{background:var(--primary-dark)}
-button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;box-shadow:none}
 
-#homeScanButton,#pointsScanButton,#reward20Button,#reward10Button{width:100%}
+button:disabled{
+background:#cbd5e1;
+color:#64748b;
+cursor:not-allowed;
+box-shadow:none;
+}
 
-#homeMapButton,#homePointsButton,#homeRewardsButton,
-#homeHistoryButton,#homeQuizButton,#pointsRewardButton,
-#togashiSiteButton,#locationButton,#backCameraBtn,#frontCameraBtn{
-width:100%;background:var(--primary-light);
-color:var(--primary-dark);border-color:#bfdbfe;box-shadow:none;
+#homeScanButton,
+#pointsScanButton,
+#reward20Button,
+#reward10Button{
+width:100%;
+}
+
+#homeMapButton,
+#homePointsButton,
+#homeRewardsButton,
+#homeHistoryButton,
+#homeQuizButton,
+#pointsRewardButton,
+#togashiSiteButton,
+#locationButton,
+#backCameraBtn,
+#frontCameraBtn{
+width:100%;
+background:var(--primary-light);
+color:var(--primary-dark);
+border-color:#bfdbfe;
+box-shadow:none;
 }
 
 #resetButton{
-width:100%;margin-top:16px;background:#fff1f2;
-color:#be123c;border-color:#fecdd3;box-shadow:none;
+width:100%;
+margin-top:16px;
+background:#fff1f2;
+color:#be123c;
+border-color:#fecdd3;
+box-shadow:none;
 }
 
 .points{
-display:inline-block;min-width:150px;margin:8px auto 20px;
-padding:14px 24px;color:var(--primary);
+display:inline-block;
+min-width:150px;
+margin:8px auto 20px;
+padding:14px 24px;
+color:var(--primary);
 background:linear-gradient(135deg,#eff6ff,#dbeafe);
-border:1px solid #bfdbfe;border-radius:18px;
-font-size:2.35rem;font-weight:850;text-align:center;
+border:1px solid #bfdbfe;
+border-radius:18px;
+font-size:2.35rem;
+font-weight:850;
+text-align:center;
 }
-#home .points{display:block;width:100%;font-size:2.7rem}
-#home .card>button{display:block;width:100%}
+
+#home .points{
+display:block;
+width:100%;
+font-size:2.7rem;
+}
+
+#home .card>button{
+display:block;
+width:100%;
+}
 
 .spot-progress{
-width:100%;margin:15px 0 20px;padding:18px;
-background:#f8fafc;border:1px solid var(--border);
-border-radius:16px;text-align:left;
+width:100%;
+margin:15px 0 20px;
+padding:18px;
+background:#f8fafc;
+border:1px solid var(--border);
+border-radius:16px;
+text-align:left;
 }
-.spot-progress h3{margin:0 0 15px;font-size:1rem}
+
+.spot-progress h3{
+margin:0 0 15px;
+font-size:1rem;
+}
+
 .spot-progress-info{
-display:flex;justify-content:space-between;align-items:center;
-margin-bottom:10px;font-weight:bold;
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+font-weight:bold;
 }
-#spotRate{color:#16a34a;font-size:1.7rem}
-#spotCount{color:var(--text-sub);font-size:.85rem}
-.progress-bar{width:100%;height:12px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+
+#spotRate{
+color:#16a34a;
+font-size:1.7rem;
+}
+
+#spotCount{
+color:var(--text-sub);
+font-size:.85rem;
+}
+
+.progress-bar{
+width:100%;
+height:12px;
+background:#e2e8f0;
+border-radius:20px;
+overflow:hidden;
+}
+
 #spotProgressBar{
-width:0%;height:100%;background:#16a34a;
-border-radius:20px;transition:width .3s ease;
+width:0%;
+height:100%;
+background:#16a34a;
+border-radius:20px;
+transition:width .3s ease;
 }
 
 #reader{
-width:100%;max-width:400px;margin:18px auto;
-overflow:hidden;border:1px solid var(--border);
-border-radius:18px;background:#f1f5f9;
+width:100%;
+max-width:400px;
+margin:18px auto;
+overflow:hidden;
+border:1px solid var(--border);
+border-radius:18px;
+background:#f1f5f9;
 }
-#startBtn,#stopBtn{width:calc(50% - 5px)}
+
+#startBtn,#stopBtn{
+width:calc(50% - 5px);
+}
+
 .message{
-min-height:28px;padding:10px 12px;border-radius:12px;
-background:#f1f5f9;color:var(--text-main);
-font-size:.95rem;line-height:1.6;overflow-wrap:anywhere;
+min-height:28px;
+padding:10px 12px;
+border-radius:12px;
+background:#f1f5f9;
+color:var(--text-main);
+font-size:.95rem;
+line-height:1.6;
+overflow-wrap:anywhere;
 }
+
 #cameraMessage{text-align:center}
 
 #map{
-width:100%;height:500px;margin-top:16px;
-border:1px solid var(--border);border-radius:18px;z-index:1;
+width:100%;
+height:500px;
+margin-top:16px;
+border:1px solid var(--border);
+border-radius:18px;
+z-index:1;
 }
+
 .map-info,.spot-list{
-margin-top:16px;padding:16px;background:#f1f5f9;
-border:1px solid var(--border);border-radius:16px;
+margin-top:16px;
+padding:16px;
+background:#f1f5f9;
+border:1px solid var(--border);
+border-radius:16px;
 }
+
 .spot-list{background:white}
+
 .spot-list p{
-margin:0;padding:10px 4px;border-bottom:1px solid #f1f5f9;
+margin:0;
+padding:10px 4px;
+border-bottom:1px solid #f1f5f9;
 color:var(--text-main);
 }
 
 #points .card,#rewards .card{text-align:center}
-#points .points,#rewards .points{display:block;width:100%}
-#points button{display:block;width:100%}
+#points .points,#rewards .points{
+display:block;
+width:100%;
+}
+
+#points button{
+display:block;
+width:100%;
+}
 
 .reward{
-margin:16px 0;padding:20px 16px;background:#f8fafc;
-border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-sm);
+margin:16px 0;
+padding:20px 16px;
+background:#f8fafc;
+border:1px solid var(--border);
+border-radius:18px;
+box-shadow:var(--shadow-sm);
 }
-.reward h3{margin:0 0 10px;font-size:1.02rem}
-.reward p{margin:8px 0 14px;font-weight:650}
+
+.reward h3{
+margin:0 0 10px;
+font-size:1.02rem;
+}
+
+.reward p{
+margin:8px 0 14px;
+font-weight:650;
+}
+
 .reward button{width:100%}
 
 .history{
-margin-top:22px;padding:16px;background:#f8fafc;
-border:1px solid var(--border);border-radius:16px;text-align:left;
+margin-top:22px;
+padding:16px;
+background:#f8fafc;
+border:1px solid var(--border);
+border-radius:16px;
+text-align:left;
 }
-.history ul{padding-left:20px;color:var(--text-sub);line-height:1.8;overflow-wrap:anywhere}
+
+.history ul{
+padding-left:20px;
+color:var(--text-sub);
+line-height:1.8;
+overflow-wrap:anywhere;
+}
 
 /* =================================
-   歴史画面・巻物デザイン
+   家紋アイコン・刀アイコン
+================================= */
+
+.menu-icon{
+display:inline-block;
+width:30px;
+height:30px;
+vertical-align:middle;
+margin-right:7px;
+}
+
+.bottom-icon{
+width:29px;
+height:29px;
+display:block;
+}
+
+/* =================================
+   歴史画面・巻物年表
 ================================= */
 
 #historyScreen .card{
@@ -182,7 +374,8 @@ box-shadow:0 5px 15px rgb(83 55 25 / .15);
 }
 
 #historyScreen .card>h2{
-color:#68421e;text-align:center;
+color:#68421e;
+text-align:center;
 font-size:1.5rem;
 }
 
@@ -190,36 +383,171 @@ font-size:1.5rem;
 color:#684b2b;
 }
 
-.history-intro{
+/* 巻物の表紙 */
+
+.scroll-title{
 position:relative;
-margin:28px 4px;
-padding:25px 20px;
-background:linear-gradient(135deg,#f9edce,#eed8a5);
-border:2px solid #a87936;
+margin:25px 3px 35px;
+padding:30px 16px;
+text-align:center;
+color:#68421e;
+background:linear-gradient(135deg,#f9edce,#e5c78e,#f9edce);
+border:3px solid #9b713a;
 border-radius:12px;
-box-shadow:inset 0 0 18px rgb(120 75 25 / .15),0 4px 8px rgb(0 0 0 / .1);
-color:#543719;
-line-height:2;
+box-shadow:inset 0 0 20px rgb(120 75 25 / .18),0 5px 10px rgb(0 0 0 / .12);
 }
 
-.history-intro::before,.history-intro::after{
+.scroll-title::before,
+.scroll-title::after{
 content:"";
 position:absolute;
-left:-8px;right:-8px;
-height:15px;
+left:-9px;
+right:-9px;
+height:17px;
 background:linear-gradient(90deg,#805323,#e0bd7c,#805323);
 border:2px solid #805323;
 border-radius:12px;
 }
-.history-intro::before{top:-10px}
-.history-intro::after{bottom:-10px}
 
-.history-intro h3{
-color:#754719;text-align:center;font-size:1.3rem;
+.scroll-title::before{top:-11px}
+.scroll-title::after{bottom:-11px}
+
+.scroll-title h3{
+margin:0 0 12px;
+font-size:1.5rem;
 }
 
-.history-intro p,.history-card p{
-color:#684b2b;line-height:2;
+.scroll-title p{
+margin:0;
+color:#684b2b;
+}
+
+/* 年表の外側 */
+
+.timeline-scroll{
+position:relative;
+margin:35px 3px;
+padding:25px 15px;
+background:linear-gradient(135deg,#f9edce,#eed8a5,#f9edce);
+border:3px solid #a87936;
+border-radius:12px;
+box-shadow:inset 0 0 22px rgb(120 75 25 / .16),0 5px 12px rgb(80 50 15 / .12);
+}
+
+.timeline-scroll::before,
+.timeline-scroll::after{
+content:"";
+position:absolute;
+left:-9px;
+right:-9px;
+height:18px;
+background:linear-gradient(90deg,#805323,#e0bd7c,#805323);
+border:2px solid #805323;
+border-radius:12px;
+}
+
+.timeline-scroll::before{top:-12px}
+.timeline-scroll::after{bottom:-12px}
+
+.timeline-heading{
+margin:8px 0 25px;
+text-align:center;
+color:#754719;
+font-size:1.3rem;
+}
+
+/* 年表の縦線 */
+
+.timeline{
+position:relative;
+padding-left:25px;
+}
+
+.timeline::before{
+content:"";
+position:absolute;
+left:10px;
+top:8px;
+bottom:8px;
+width:3px;
+background:#a87936;
+border-radius:5px;
+}
+
+/* 年表の項目 */
+
+.timeline-item{
+position:relative;
+margin-bottom:27px;
+padding:17px 13px;
+background:rgb(255 248 225 / 75%);
+border:1px solid #c6a36c;
+border-radius:10px;
+box-shadow:0 3px 7px rgb(80 50 15 / .09);
+}
+
+.timeline-item:last-child{margin-bottom:5px}
+
+.timeline-item::before{
+content:"";
+position:absolute;
+left:-23px;
+top:20px;
+width:13px;
+height:13px;
+background:#8c5c28;
+border:3px solid #f4e5bd;
+border-radius:50%;
+box-shadow:0 0 0 2px #a87936;
+}
+
+.timeline-date{
+display:inline-block;
+margin-bottom:9px;
+padding:5px 12px;
+background:#8c5c28;
+color:white;
+border-radius:20px;
+font-size:.85rem;
+font-weight:800;
+}
+
+.timeline-item h3{
+margin:4px 0 10px;
+padding-bottom:8px;
+color:#754719;
+font-size:1.1rem;
+border-bottom:1px solid #c5a36b;
+}
+
+.timeline-item p{
+margin:0;
+color:#684b2b;
+font-size:.95rem;
+line-height:1.9;
+}
+
+.timeline-end{
+margin:25px 0 5px;
+padding:18px;
+text-align:center;
+color:#754719;
+background:#e6c98e;
+border:2px solid #a87936;
+border-radius:10px;
+font-weight:800;
+line-height:1.8;
+}
+
+.history-section-title{
+margin:35px 0 20px;
+padding:12px;
+text-align:center;
+color:#754719;
+background:#e6c98e;
+border:2px solid #b28a4e;
+border-radius:10px;
+font-size:1.15rem;
 }
 
 .history-card{
@@ -232,32 +560,35 @@ border-radius:8px;
 box-shadow:0 4px 8px rgb(80 50 15 / .12);
 }
 
-.history-card::before,.history-card::after{
-content:"";
-position:absolute;
-left:-5px;right:-5px;height:8px;
-background:#c59b5d;
-border:1px solid #92652e;
-border-radius:8px;
-}
-.history-card::before{top:-5px}
-.history-card::after{bottom:-5px}
-
 .history-card h3{
 margin:8px 0 12px;
-color:#754719;font-size:1.12rem;
+color:#754719;
+font-size:1.12rem;
 border-bottom:1px solid #c5a36b;
 padding-bottom:8px;
 }
-.history-tag{
-display:inline-block;margin-bottom:8px;padding:4px 11px;
-color:#70451d;background:#e6c98e;
-border:1px solid #b28a4e;border-radius:20px;
-font-size:.8rem;font-weight:700;
+
+.history-card p{
+color:#684b2b;
+line-height:2;
 }
 
-#historyScreen>div>button{
-display:block;width:100%;margin-top:15px;
+.history-tag{
+display:inline-block;
+margin-bottom:8px;
+padding:4px 11px;
+color:#70451d;
+background:#e6c98e;
+border:1px solid #b28a4e;
+border-radius:20px;
+font-size:.8rem;
+font-weight:700;
+}
+
+#historyScreen button{
+display:block;
+width:100%;
+margin-top:15px;
 }
 
 /* =================================
@@ -265,37 +596,96 @@ display:block;width:100%;margin-top:15px;
 ================================= */
 
 .quiz-status{
-margin:14px 0;padding:15px;background:#eff6ff;
-border:1px solid #bfdbfe;border-radius:16px;text-align:center;
+margin:14px 0;
+padding:15px;
+background:#eff6ff;
+border:1px solid #bfdbfe;
+border-radius:16px;
+text-align:center;
 }
-.quiz-status strong{color:#1d4ed8;font-size:1.5rem}
+
+.quiz-status strong{
+color:#1d4ed8;
+font-size:1.5rem;
+}
+
 .quiz-question{
-margin:18px 0;padding:18px;background:#f8fafc;
-border:1px solid var(--border);border-radius:16px;
+margin:18px 0;
+padding:18px;
+background:#f8fafc;
+border:1px solid var(--border);
+border-radius:16px;
 }
-.quiz-question h3{margin:8px 0 16px;line-height:1.7;font-size:1.08rem}
+
+.quiz-question h3{
+margin:8px 0 16px;
+line-height:1.7;
+font-size:1.08rem;
+}
+
 .quiz-choice{
-display:block;width:100%;margin:10px 0;padding:14px;
-color:var(--text-main);background:white;
-border:1px solid #cbd5e1;box-shadow:none;
-text-align:left;line-height:1.5;
+display:block;
+width:100%;
+margin:10px 0;
+padding:14px;
+color:var(--text-main);
+background:white;
+border:1px solid #cbd5e1;
+box-shadow:none;
+text-align:left;
+line-height:1.5;
 }
-.quiz-choice:hover{color:#1d4ed8;background:#eff6ff;border-color:#93c5fd}
+
+.quiz-choice:hover{
+color:#1d4ed8;
+background:#eff6ff;
+border-color:#93c5fd;
+}
+
 .quiz-result{
-margin-top:16px;padding:16px;border-radius:14px;line-height:1.8;
+margin-top:16px;
+padding:16px;
+border-radius:14px;
+line-height:1.8;
 }
-.quiz-result.correct{color:#166534;background:#dcfce7;border:1px solid #86efac}
-.quiz-result.incorrect{color:#991b1b;background:#fee2e2;border:1px solid #fca5a5}
-.quiz-result.neutral{color:var(--text-main);background:#f1f5f9;border:1px solid var(--border)}
-#quizHistoryList{padding-left:20px;line-height:1.8;color:var(--text-sub)}
+
+.quiz-result.correct{
+color:#166534;
+background:#dcfce7;
+border:1px solid #86efac;
+}
+
+.quiz-result.incorrect{
+color:#991b1b;
+background:#fee2e2;
+border:1px solid #fca5a5;
+}
+
+.quiz-result.neutral{
+color:var(--text-main);
+background:#f1f5f9;
+border:1px solid var(--border);
+}
+
+#quizHistoryList{
+padding-left:20px;
+line-height:1.8;
+color:var(--text-sub);
+}
 
 /* =================================
    下部メニュー
 ================================= */
 
 nav.bottom-navigation{
-position:fixed;right:0;bottom:0;left:0;z-index:2000;
-display:flex;justify-content:space-around;gap:0;
+position:fixed;
+right:0;
+bottom:0;
+left:0;
+z-index:2000;
+display:flex;
+justify-content:space-around;
+gap:0;
 padding:6px 2px calc(6px + env(safe-area-inset-bottom));
 background:rgb(255 255 255 / 97%);
 border-top:1px solid var(--border);
@@ -304,30 +694,55 @@ backdrop-filter:blur(14px);
 }
 
 nav.bottom-navigation button{
-display:flex;flex:1;flex-direction:column;
-align-items:center;justify-content:center;gap:4px;
-min-width:0;min-height:68px;margin:0;padding:6px 1px;
-border:0;border-radius:0;background:transparent;
-color:#64748b;font-size:11px;font-weight:600;
-line-height:1.2;box-shadow:none;white-space:nowrap;
+display:flex;
+flex:1;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:4px;
+min-width:0;
+min-height:68px;
+margin:0;
+padding:6px 1px;
+border:0;
+border-radius:0;
+background:transparent;
+color:#64748b;
+font-size:11px;
+font-weight:600;
+line-height:1.2;
+box-shadow:none;
+white-space:nowrap;
 }
 
 nav.bottom-navigation button svg{
-display:block;width:25px;height:25px;
-fill:none;stroke:currentColor;stroke-width:2;
-stroke-linecap:round;stroke-linejoin:round;
+display:block;
+width:26px;
+height:26px;
+fill:none;
+stroke:currentColor;
+stroke-width:2;
+stroke-linecap:round;
+stroke-linejoin:round;
 }
 
 nav.bottom-navigation button.selected{
-color:#2563eb;font-weight:700;
+color:#2563eb;
+font-weight:700;
 }
 
 @media(max-width:380px){
 header h1{font-size:.98rem}
 main{padding-right:12px;padding-left:12px}
 .card{padding:21px 16px}
-nav.bottom-navigation button{font-size:10px;min-height:64px}
-nav.bottom-navigation button svg{width:23px;height:23px}
+nav.bottom-navigation button{
+font-size:10px;
+min-height:64px;
+}
+nav.bottom-navigation button svg{
+width:24px;
+height:24px;
+}
 }
 </style>
 </head>
@@ -356,23 +771,40 @@ nav.bottom-navigation button svg{width:23px;height:23px}
 <span id="spotRate">0%</span>
 <span id="spotCount">0 / 8か所達成</span>
 </div>
-<div class="progress-bar"><div id="spotProgressBar"></div></div>
+<div class="progress-bar">
+<div id="spotProgressBar"></div>
+</div>
 </div>
 
 <button id="homeScanButton">二次元バーコードを読み取る</button>
 
+<!-- 家紋アイコン -->
 <button id="homeHistoryButton">
-<svg width="23" height="23" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:6px" fill="none" stroke="currentColor" stroke-width="2">
-<path d="M12 2L14.5 5 19 4.5 19.5 9 22 12 19.5 15 19 19.5 14.5 19 12 22 9.5 19 5 19.5 4.5 15 2 12 4.5 9 5 4.5 9.5 5Z"/>
-<circle cx="12" cy="12" r="4"/>
+<svg class="menu-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="20" cy="20" r="17"/>
+<path d="M20 8V32"/>
+<path d="M20 13C14 5 8 10 11 16C13 20 17 20 20 20"/>
+<path d="M20 13C26 5 32 10 29 16C27 20 23 20 20 20"/>
+<path d="M20 21C14 14 9 20 13 26C15 29 18 29 20 29"/>
+<path d="M20 21C26 14 31 20 27 26C25 29 22 29 20 29"/>
+<circle cx="20" cy="20" r="3" fill="currentColor"/>
 </svg>
 富樫氏の歴史を見る
 </button>
 
+<!-- 交差した刀アイコン -->
 <button id="homeQuizButton">
-<svg width="23" height="23" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:6px" fill="none" stroke="currentColor" stroke-width="2">
-<path d="M3 21L18 6M14 4l6 6M16 2l6 6M3 21l5-1-4-4-1 5Z"/>
-<path d="M5 17l2 2M18 6l-2-2"/>
+<svg class="menu-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 4L30 29"/>
+<path d="M35 4L10 29"/>
+<path d="M4 5L5 3L8 6L6 8Z" fill="currentColor"/>
+<path d="M36 5L35 3L32 6L34 8Z" fill="currentColor"/>
+<path d="M27 27L33 33"/>
+<path d="M7 27L13 33"/>
+<path d="M25 24L30 29"/>
+<path d="M10 24L5 29"/>
+<path d="M29 29L34 34L31 36L26 31Z" fill="currentColor"/>
+<path d="M11 29L6 34L9 36L14 31Z" fill="currentColor"/>
 </svg>
 富樫氏の歴史クイズ
 </button>
@@ -414,25 +846,91 @@ nav.bottom-navigation button svg{width:23px;height:23px}
 <div class="card">
 
 <h2>
-<svg width="30" height="30" viewBox="0 0 24 24" style="vertical-align:middle" fill="none" stroke="#92652e" stroke-width="2">
-<path d="M12 2L14.5 5 19 4.5 19.5 9 22 12 19.5 15 19 19.5 14.5 19 12 22 9.5 19 5 19.5 4.5 15 2 12 4.5 9 5 4.5 9.5 5Z"/>
-<circle cx="12" cy="12" r="4"/>
+<svg class="menu-icon" viewBox="0 0 40 40" fill="none" stroke="#92652e" stroke-width="2">
+<circle cx="20" cy="20" r="17"/>
+<path d="M20 5V35"/>
+<path d="M20 12C13 3 6 10 10 16C12 20 16 20 20 20"/>
+<path d="M20 12C27 3 34 10 30 16C28 20 24 20 20 20"/>
+<path d="M20 22C12 14 8 22 13 28C15 30 18 30 20 30"/>
+<path d="M20 22C28 14 32 22 27 28C25 30 22 30 20 30"/>
+<path d="M20 15V28"/>
+<circle cx="20" cy="20" r="3" fill="#92652e"/>
 </svg>
 富樫氏の歴史
 </h2>
 
-<p>野々市市と関わりの深い富樫氏の歴史や、富樫氏ゆかりの場所について紹介します。</p>
+<p>野々市市と関わりの深い富樫氏の歴史を、年表形式で紹介します。</p>
 
-<div class="history-intro">
-<h3>巻物 第一章　富樫氏とは</h3>
+<!-- 巻物の表紙 -->
+<div class="scroll-title">
+<h3>富樫氏 歴史絵巻</h3>
+<p>加賀国と野々市に伝わる歴史</p>
+<p>～ 時代を越えて受け継がれる物語 ～</p>
+</div>
+
+<!-- 年表 -->
+<div class="timeline-scroll">
+
+<h3 class="timeline-heading">富樫氏の歴史年表</h3>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<span class="timeline-date">1063年</span>
+<h3>富樫氏の始まり</h3>
 <p>
-富樫氏は、加賀国（現在の石川県南部）を中心に活躍した武士の一族です。
-中世には加賀国の守護を務め、野々市周辺を拠点として政治を行いました。
-</p>
-<p>
-富樫氏に関係する史跡や寺社は、現在も石川県内に残されています。
+富樫家国が野々市に館を構えたと伝えられています。
+これが富樫氏と野々市の関わりを知る手がかりとなっています。
 </p>
 </div>
+
+<div class="timeline-item">
+<span class="timeline-date">室町時代</span>
+<h3>富樫高家と加賀国の守護</h3>
+<p>
+富樫高家は加賀国の守護を務めた人物です。
+富樫館（守護所）を拠点として政務を行ったとされています。
+</p>
+</div>
+
+<div class="timeline-item">
+<span class="timeline-date">室町時代</span>
+<h3>富樫氏の活動</h3>
+<p>
+富樫氏は加賀国を中心に勢力を持ち、野々市周辺を拠点として政治を行いました。
+富樫氏に関係する史跡や寺社が現在も残されています。
+</p>
+</div>
+
+<div class="timeline-item">
+<span class="timeline-date">1488年</span>
+<h3>加賀一向一揆と富樫政親</h3>
+<p>
+加賀国では一向一揆が勢力を強め、富樫政親と対立しました。
+政親は一向一揆との戦いに敗れ、高尾城で最期を迎えました。
+この出来事によって加賀国における富樫氏の支配は大きく変化しました。
+</p>
+</div>
+
+<div class="timeline-item">
+<span class="timeline-date">現在</span>
+<h3>富樫氏の歴史を伝える史跡</h3>
+<p>
+富樫館跡、布市神社、高尾城跡など、富樫氏に関係する場所が現在も残されています。
+これらの史跡を通して、地域の歴史を学ぶことができます。
+</p>
+</div>
+
+</div>
+
+<div class="timeline-end">
+富樫氏の歴史は、現在も地域の文化や史跡に受け継がれています。
+</div>
+
+</div>
+
+<!-- 人物紹介 -->
+<h3 class="history-section-title">巻物 第二章　富樫氏の人物</h3>
 
 <div class="history-card">
 <span class="history-tag">人物紹介</span>
@@ -461,15 +959,8 @@ nav.bottom-navigation button svg{width:23px;height:23px}
 </p>
 </div>
 
-<div class="history-intro">
-<h3>巻物 第二章　歴史上の出来事</h3>
-<p>
-1488年、加賀国では一向一揆が勢力を強め、富樫政親と対立しました。
-この戦いで政親は敗れ、加賀国における富樫氏の支配は大きく変化しました。
-</p>
-</div>
-
-<h3 style="text-align:center;color:#754719">巻物 第三章　富樫氏ゆかりの場所</h3>
+<!-- ゆかりの場所 -->
+<h3 class="history-section-title">巻物 第三章　富樫氏ゆかりの場所</h3>
 
 <div class="history-card">
 <span class="history-tag">野々市市</span>
@@ -543,16 +1034,22 @@ nav.bottom-navigation button svg{width:23px;height:23px}
 </p>
 </div>
 
-<div class="history-intro">
-<h3>巻物 第四章　歴史を学ぼう</h3>
+<!-- 最後の巻物 -->
+<div class="scroll-title">
+<h3>富樫氏の歴史を未来へ</h3>
 <p>
-富樫氏の歴史を知ることで、野々市市や石川県に残る史跡への理解を深めることができます。
-実際にゆかりの場所を訪れながら、地域の歴史を探してみましょう。
+実際にゆかりの場所を訪れながら、
+地域の歴史を探してみましょう。
 </p>
 </div>
 
-<button id="historyQuizButton">刀のクイズに挑戦する</button>
-<button id="historyMapButton" class="secondary-button">地図で場所を確認する</button>
+<button id="historyQuizButton">
+刀のクイズに挑戦する
+</button>
+
+<button id="historyMapButton">
+地図で場所を確認する
+</button>
 
 </div>
 </section>
@@ -562,9 +1059,15 @@ nav.bottom-navigation button svg{width:23px;height:23px}
 <div class="card">
 
 <h2>
-<svg width="28" height="28" viewBox="0 0 24 24" style="vertical-align:middle" fill="none" stroke="currentColor" stroke-width="2">
-<path d="M3 21L18 6M14 4l6 6M16 2l6 6M3 21l5-1-4-4-1 5Z"/>
-<path d="M5 17l2 2M18 6l-2-2"/>
+<svg class="menu-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 4L30 29"/>
+<path d="M35 4L10 29"/>
+<path d="M4 5L5 3L8 6L6 8Z" fill="currentColor"/>
+<path d="M36 5L35 3L32 6L34 8Z" fill="currentColor"/>
+<path d="M27 27L33 33"/>
+<path d="M7 27L13 33"/>
+<path d="M29 29L34 34L31 36L26 31Z" fill="currentColor"/>
+<path d="M11 29L6 34L9 36L14 31Z" fill="currentColor"/>
 </svg>
 富樫氏の歴史クイズ
 </h2>
@@ -673,48 +1176,70 @@ nav.bottom-navigation button svg{width:23px;height:23px}
 <nav class="bottom-navigation">
 
 <button id="navHome" class="selected" aria-label="ホーム">
-<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5v10a.5.5 0 0 1-.5.5h-6v-7h-5v7h-6a.5.5 0 0 1-.5-.5z"/></svg>
+<svg viewBox="0 0 24 24">
+<path d="M3 10.5 12 3l9 7.5v10a.5.5 0 0 1-.5.5h-6v-7h-5v7h-6a.5.5 0 0 1-.5-.5z"/>
+</svg>
 <span>ホーム</span>
 </button>
 
 <button id="navScan" aria-label="スキャン">
-<svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/><path d="M9 9h6v6H9z"/></svg>
+<svg viewBox="0 0 24 24">
+<path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/>
+<path d="M9 9h6v6H9z"/>
+</svg>
 <span>スキャン</span>
 </button>
 
 <!-- 家紋アイコン -->
 <button id="navHistory" aria-label="歴史">
-<svg viewBox="0 0 24 24">
-<path d="M12 2L14.5 5 19 4.5 19.5 9 22 12 19.5 15 19 19.5 14.5 19 12 22 9.5 19 5 19.5 4.5 15 2 12 4.5 9 5 4.5 9.5 5Z"/>
-<circle cx="12" cy="12" r="4"/>
-<path d="M12 8v8M8 12h8"/>
+<svg viewBox="0 0 40 40">
+<circle cx="20" cy="20" r="16"/>
+<path d="M20 5V35"/>
+<path d="M20 12C13 3 6 10 10 16C12 20 16 20 20 20"/>
+<path d="M20 12C27 3 34 10 30 16C28 20 24 20 20 20"/>
+<path d="M20 22C12 14 8 22 13 28C15 30 18 30 20 30"/>
+<path d="M20 22C28 14 32 22 27 28C25 30 22 30 20 30"/>
+<circle cx="20" cy="20" r="3"/>
 </svg>
 <span>歴史</span>
 </button>
 
-<!-- 刀アイコン -->
+<!-- 交差した二本の刀 -->
 <button id="navQuiz" aria-label="クイズ">
-<svg viewBox="0 0 24 24">
-<path d="M3 21L18 6"/>
-<path d="M14 4l6 6M16 2l6 6"/>
-<path d="M3 21l5-1-4-4-1 5Z"/>
-<path d="M5 17l2 2M18 6l-2-2"/>
+<svg viewBox="0 0 40 40">
+<path d="M5 4L30 29"/>
+<path d="M35 4L10 29"/>
+<path d="M4 5L5 3L8 6L6 8Z" fill="currentColor"/>
+<path d="M36 5L35 3L32 6L34 8Z" fill="currentColor"/>
+<path d="M27 27L33 33"/>
+<path d="M7 27L13 33"/>
+<path d="M29 29L34 34L31 36L26 31Z" fill="currentColor"/>
+<path d="M11 29L6 34L9 36L14 31Z" fill="currentColor"/>
 </svg>
 <span>クイズ</span>
 </button>
 
 <button id="navMap" aria-label="マップ">
-<svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+<svg viewBox="0 0 24 24">
+<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+<circle cx="12" cy="10" r="2.7"/>
+</svg>
 <span>マップ</span>
 </button>
 
 <button id="navPoints" aria-label="ポイント">
-<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5h-5a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-5M12 6.5v11"/></svg>
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="M15.5 8.5h-5a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4h-5M12 6.5v11"/>
+</svg>
 <span>ポイント</span>
 </button>
 
 <button id="navRewards" aria-label="景品">
-<svg viewBox="0 0 24 24"><path d="M3 10h18v11H3zM2 7h20v3H2zM12 7v14"/><path d="M12 7H7.5a2.5 2.5 0 1 1 2.2-3.7C11 5 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0-2.2-3.7C13 5 12 7 12 7Z"/></svg>
+<svg viewBox="0 0 24 24">
+<path d="M3 10h18v11H3zM2 7h20v3H2zM12 7v14"/>
+<path d="M12 7H7.5a2.5 2.5 0 1 1 2.2-3.7C11 5 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0-2.2-3.7C13 5 12 7 12 7Z"/>
+</svg>
 <span>景品</span>
 </button>
 
@@ -726,17 +1251,17 @@ nav.bottom-navigation button svg{width:23px;height:23px}
 // ポイント
 // ================================================
 
-let points = Number(localStorage.getItem('points')) || 0;
+let points=Number(localStorage.getItem('points'))||0;
 
 // ================================================
 // 読み取り済みコード
 // ================================================
 
-let scannedCodes = new Set(
-JSON.parse(localStorage.getItem('scannedCodes') || '[]')
+let scannedCodes=new Set(
+JSON.parse(localStorage.getItem('scannedCodes')||'[]')
 );
 
-const validCodes = [
+const validCodes=[
 'togashi1','togashi2','togashi3','togashi4',
 'togashi5','togashi6','togashi7','togashi8'
 ];
@@ -745,41 +1270,41 @@ const validCodes = [
 // カメラ
 // ================================================
 
-let scanner = null;
-let cameraRunning = false;
-let currentCamera = 'environment';
-let cameraBusy = false;
-let scanProcessing = false;
+let scanner=null;
+let cameraRunning=false;
+let currentCamera='environment';
+let cameraBusy=false;
+let scanProcessing=false;
 
 // ================================================
 // 景品交換履歴
 // ================================================
 
-let exchangeHistory = JSON.parse(
-localStorage.getItem('exchangeHistory') || '[]'
+let exchangeHistory=JSON.parse(
+localStorage.getItem('exchangeHistory')||'[]'
 );
 
 // ================================================
 // クイズデータ
 // ================================================
 
-let quizTickets = Number(localStorage.getItem('quizTickets')) || 0;
+let quizTickets=Number(localStorage.getItem('quizTickets'))||0;
 
-let quizCorrectQuestions = JSON.parse(
-localStorage.getItem('quizCorrectQuestions') || '[]'
+let quizCorrectQuestions=JSON.parse(
+localStorage.getItem('quizCorrectQuestions')||'[]'
 );
 
-let quizAnswerHistory = JSON.parse(
-localStorage.getItem('quizAnswerHistory') || '[]'
+let quizAnswerHistory=JSON.parse(
+localStorage.getItem('quizAnswerHistory')||'[]'
 );
 
-let currentQuizQuestion = null;
+let currentQuizQuestion=null;
 
 // ================================================
 // クイズ問題
 // ================================================
 
-const quizQuestions = [
+const quizQuestions=[
 
 {
 id:1,
@@ -827,16 +1352,16 @@ explanation:'1488年、富樫政親は一向一揆との戦いに敗れ、高尾
 // 地図
 // ================================================
 
-let map = null;
-let userMarker = null;
-let currentLocation = null;
-let routeControl = null;
+let map=null;
+let userMarker=null;
+let currentLocation=null;
+let routeControl=null;
 
 // ================================================
 // スポットデータ
 // ================================================
 
-const spotsData = [
+const spotsData=[
 
 {
 id:1,
@@ -1000,7 +1525,7 @@ if(selectedButton){
 selectedButton.classList.add('selected');
 }
 
-if(screenName!=='scan' && cameraRunning){
+if(screenName!=='scan'&&cameraRunning){
 stopCamera();
 }
 
