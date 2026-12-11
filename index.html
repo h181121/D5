@@ -9,6 +9,11 @@
 
   <title>富樫デジタルスタンプラリー</title>
 
+  <!-- 丸ゴシック系フォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <!-- 二次元バーコード読み取り -->
   <script src="https://unpkg.com/html5-qrcode"></script>
 
@@ -372,6 +377,90 @@
       overflow-wrap: anywhere;
     }
 
+    /* クイズ画面 */
+    .quiz-progress {
+      margin: 12px 0 18px;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .quiz-question {
+      margin: 16px 0 20px;
+      font-size: 1.18rem;
+      line-height: 1.8;
+      font-weight: 800;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .quiz-option {
+      width: 100%;
+      margin: 0;
+      padding: 14px 16px;
+      text-align: left;
+      color: var(--text-main);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: none;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      color: #1d4ed8;
+      background: #eff6ff;
+      border-color: #93c5fd;
+      box-shadow: none;
+    }
+
+    .quiz-option:disabled {
+      opacity: 1;
+      color: var(--text-main);
+      background: #f1f5f9;
+    }
+
+    .quiz-option.correct-choice {
+      color: #166534;
+      background: #dcfce7;
+      border-color: #86efac;
+    }
+
+    .quiz-option.wrong-choice {
+      color: #991b1b;
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    .quiz-feedback {
+      margin: 18px 0;
+      padding: 16px;
+      border-radius: 14px;
+      line-height: 1.8;
+      background: #f1f5f9;
+    }
+
+    .quiz-feedback.correct {
+      color: #166534;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+
+    .quiz-feedback.incorrect {
+      color: #991b1b;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+
+    .quiz-points {
+      margin-top: 10px;
+      color: #2563eb;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
     nav.bottom-navigation {
       position: fixed;
       right: 0;
@@ -441,13 +530,103 @@
       }
 
       nav.bottom-navigation button {
-        font-size: 12px;
-        min-height: 70px;
+        font-size: 11px;
+        min-height: 68px;
+        gap: 4px;
+        padding-right: 1px;
+        padding-left: 1px;
       }
 
       nav.bottom-navigation button svg {
-        width: 26px;
-        height: 26px;
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+
+    /* =====================================
+       全体のフォント・文字サイズ
+       ===================================== */
+    body {
+      font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 16px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .card h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    button {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .spot-progress h3 {
+      font-size: 1.1rem;
+    }
+
+    #spotRate {
+      font-size: 1.8rem;
+    }
+
+    #spotCount {
+      font-size: 0.95rem;
+    }
+
+    .message {
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .reward h3 {
+      font-size: 1.15rem;
+    }
+
+    .reward p {
+      font-size: 1rem;
+    }
+
+    .history {
+      font-size: 1rem;
+    }
+
+    .history ul {
+      line-height: 1.9;
+    }
+
+    .spot-list p {
+      font-size: 1rem;
+    }
+
+    nav.bottom-navigation button {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .leaflet-popup-content {
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 380px) {
+      header h1 {
+        font-size: 1.15rem;
+      }
+
+      nav.bottom-navigation button {
+        font-size: 13px;
       }
     }
   </style>
@@ -685,6 +864,15 @@
       </div>
     </section>
 
+    <!-- クイズ画面 -->
+    <section id="quiz" class="screen">
+      <div class="card">
+        <h2>富樫氏の歴史クイズ</h2>
+        <p>二次元バーコードを1つ読み取るごとに、クイズに1回回答できます。正解すると3ポイント獲得できます。</p>
+        <div id="quizContent" aria-live="polite"></div>
+      </div>
+    </section>
+
   </main>
 
   <!-- 下部メニュー -->
@@ -729,6 +917,17 @@
       <span>景品</span>
     </button>
 
+    <button id="navQuiz" aria-label="クイズ">
+      <svg viewBox="0 0 32 28" aria-hidden="true">
+        <path d="M16 7.2C12.3 4.4 6.6 4.1 2.8 5.8v17c4.2-1.8 9.5-1.2 13.2 1.8V7.2Z" fill="currentColor" fill-opacity="0.12"/>
+        <path d="M16 7.2C12.3 4.4 6.6 4.1 2.8 5.8v17c4.2-1.8 9.5-1.2 13.2 1.8V7.2Z"/>
+        <path d="M16 7.2c3.7-2.8 9.4-3.1 13.2-1.4v17C25 21 19.7 21.6 16 24.6V7.2Z" fill="currentColor" fill-opacity="0.12"/>
+        <path d="M16 7.2c3.7-2.8 9.4-3.1 13.2-1.4v17C25 21 19.7 21.6 16 24.6V7.2Z"/>
+        <path d="M6.5 10.2c2.5-.7 5-.3 7 1M6.5 14.2c2.5-.7 5-.3 7 1M25.5 10.2c-2.5-.7-5-.3-7 1M25.5 14.2c-2.5-.7-5-.3-7 1M16 7.2v17.4"/>
+      </svg>
+      <span>クイズ</span>
+    </button>
+
   </nav>
 
   <script>
@@ -751,6 +950,15 @@
           localStorage.getItem('scannedCodes') || '[]'
         )
       );
+
+    // クイズの回答済み・正解済み問題を保存
+    let quizAnsweredQuestions = new Set(
+      JSON.parse(localStorage.getItem('quizAnsweredQuestions') || '[]')
+    );
+
+    let quizCorrectQuestions = new Set(
+      JSON.parse(localStorage.getItem('quizCorrectQuestions') || '[]')
+    );
 
 
     // ==================================================
@@ -963,7 +1171,8 @@
         scan: 'navScan',
         mapScreen: 'navMap',
         points: 'navPoints',
-        rewards: 'navRewards'
+        rewards: 'navRewards',
+        quiz: 'navQuiz'
       };
 
       const selectedButton =
@@ -975,6 +1184,10 @@
 
       if (screenName !== 'scan' && cameraRunning) {
         stopCamera();
+      }
+
+      if (screenName === 'quiz') {
+        renderQuiz();
       }
 
       if (screenName === 'mapScreen') {
@@ -1032,6 +1245,13 @@
       'click',
       function() {
         showScreen('rewards');
+      }
+    );
+
+    document.getElementById('navQuiz').addEventListener(
+      'click',
+      function() {
+        showScreen('quiz');
       }
     );
 
@@ -1352,12 +1572,196 @@
 
       document.getElementById('cameraMessage').textContent =
         code + ' の読み取り成功！ ' +
-        earnedPoints + 'ポイント獲得しました！';
+        earnedPoints + 'ポイント獲得しました！ クイズに1回回答できます。';
 
       setTimeout(function() {
         scanProcessing = false;
       }, 1000);
 
+    }
+
+
+    // ==================================================
+    // 富樫氏の歴史クイズ
+    // ==================================================
+
+    const quizQuestions = [
+      {
+        id: 'togashi_q1',
+        question: '富樫氏の始まりとされる人物は誰でしょう？',
+        options: ['富樫家国', '富樫高家', '富樫政親', '富樫泰高'],
+        answer: 0,
+        explanation: '野々市市の資料では、藤原利仁から数えて7代目の家国が「富樫介」を称したことが、富樫氏の始まりとされています。'
+      },
+      {
+        id: 'togashi_q2',
+        question: '富樫家国が野々市に館を築いたと伝えられる年はいつでしょう？',
+        options: ['987年', '1009年', '1063年', '1183年'],
+        answer: 2,
+        explanation: '富樫家国は、康平6年（1063年）に野々市に館を築いたと伝えられています。'
+      },
+      {
+        id: 'togashi_q3',
+        question: '富樫氏の中で、初めて加賀国の守護に任じられた人物は誰でしょう？',
+        options: ['富樫家国', '富樫高家', '富樫昌家', '富樫政親'],
+        answer: 1,
+        explanation: '富樫高家は建武2年（1335年）、富樫氏の中で初めて加賀国の守護に任じられました。'
+      },
+      {
+        id: 'togashi_q4',
+        question: '守護となった富樫高家が、政務を行うため野々市に置いた拠点は何でしょう？',
+        options: ['高尾城', '大乗寺', '布市神社', '富樫館（守護所）'],
+        answer: 3,
+        explanation: '富樫高家は野々市に富樫館を置きました。ここは加賀国の政治を行う守護所だったと考えられています。'
+      },
+      {
+        id: 'togashi_q5',
+        question: '1488年、富樫政親が一向一揆との戦いで敗れたときの居城はどこでしょう？',
+        options: ['富樫館', '高尾城', '鳥越城', '金沢城'],
+        answer: 1,
+        explanation: '長享2年（1488年）の長享の一揆で、富樫政親は高尾城に立てこもりましたが敗れました。'
+      }
+    ];
+
+    let quizFeedbackVisible = false;
+    let quizLastResult = null;
+
+    function saveQuizProgress() {
+      localStorage.setItem(
+        'quizAnsweredQuestions',
+        JSON.stringify([...quizAnsweredQuestions])
+      );
+      localStorage.setItem(
+        'quizCorrectQuestions',
+        JSON.stringify([...quizCorrectQuestions])
+      );
+    }
+
+    // 読み取り済み二次元バーコード数から、未使用のクイズ回答権を計算
+    function getAvailableQuizAnswers() {
+      return Math.max(0, scannedCodes.size - quizAnsweredQuestions.size);
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContent');
+      const currentIndex = quizQuestions.findIndex(
+        question => !quizAnsweredQuestions.has(question.id)
+      );
+
+      quizFeedbackVisible = false;
+      quizLastResult = null;
+
+      if (currentIndex === -1) {
+        container.innerHTML =
+          '<div class="quiz-progress">全5問終了</div>' +
+          '<h3>クイズ終了！</h3>' +
+          '<p>最後まで挑戦してくれてありがとうございます。</p>' +
+          '<p>正解数：' + quizCorrectQuestions.size + ' / ' + quizQuestions.length + '問</p>' +
+          '<p class="quiz-points">クイズで獲得したポイント：' +
+          (quizCorrectQuestions.size * 3) + ' pt</p>' +
+          '<p>正解した問題のポイントは、現在の合計ポイントに反映されています。</p>';
+        return;
+      }
+
+      const availableAnswers = getAvailableQuizAnswers();
+
+      if (availableAnswers <= 0) {
+        container.innerHTML =
+          '<div class="quiz-progress">第' + (currentIndex + 1) +
+          '問 / 全' + quizQuestions.length + '問</div>' +
+          '<h3>クイズに挑戦するには？</h3>' +
+          '<p>クイズに回答するには、二次元バーコードを1つ読み取る必要があります。</p>' +
+          '<p>二次元バーコードを読み取ると、クイズに1回回答できるようになります。</p>' +
+          '<p>現在の未使用回答権：0回</p>' +
+          '<button type="button" id="quizGoScanButton">スキャン画面へ</button>';
+        document.getElementById('quizGoScanButton').addEventListener(
+          'click',
+          function() {
+            showScreen('scan');
+          }
+        );
+        return;
+      }
+
+      const question = quizQuestions[currentIndex];
+      const optionLabels = ['A', 'B', 'C', 'D'];
+
+      let html =
+        '<div class="quiz-progress">第' + (currentIndex + 1) + '問 / 全' +
+        quizQuestions.length + '問　｜　正解で3ポイント</div>' +
+        '<p>未使用の回答権：' + availableAnswers + '回</p>' +
+        '<p class="quiz-question">' + question.question + '</p>' +
+        '<div class="quiz-options">';
+
+      question.options.forEach(function(option, index) {
+        html +=
+          '<button type="button" class="quiz-option" data-quiz-choice="' + index + '">' +
+          '<strong>' + optionLabels[index] + '．</strong> ' + option +
+          '</button>';
+      });
+
+      html += '</div><p id="quizFeedback" class="message" aria-live="polite"></p>';
+      container.innerHTML = html;
+
+      container.querySelectorAll('[data-quiz-choice]').forEach(function(button) {
+        button.addEventListener('click', function() {
+          answerQuizQuestion(currentIndex, Number(button.dataset.quizChoice));
+        });
+      });
+    }
+
+    function answerQuizQuestion(questionIndex, selectedIndex) {
+      const question = quizQuestions[questionIndex];
+
+      if (!question || quizAnsweredQuestions.has(question.id)) {
+        return;
+      }
+
+      // 回答権が残っているかを再確認
+      if (getAvailableQuizAnswers() <= 0) {
+        renderQuiz();
+        return;
+      }
+
+      const isCorrect = selectedIndex === question.answer;
+
+      // 正解・不正解にかかわらず、この問題の回答権を消費
+      quizAnsweredQuestions.add(question.id);
+
+      if (isCorrect) {
+        quizCorrectQuestions.add(question.id);
+        points += 3;
+        localStorage.setItem('points', points);
+      }
+
+      saveQuizProgress();
+      updatePoints();
+
+      const buttons = document.querySelectorAll('#quizContent [data-quiz-choice]');
+      buttons.forEach(function(button, index) {
+        button.disabled = true;
+        if (index === question.answer) {
+          button.classList.add('correct-choice');
+        } else if (index === selectedIndex && !isCorrect) {
+          button.classList.add('wrong-choice');
+        }
+      });
+
+      const feedback = document.getElementById('quizFeedback');
+      feedback.className = 'quiz-feedback ' + (isCorrect ? 'correct' : 'incorrect');
+      feedback.innerHTML =
+        '<strong>' + (isCorrect ? '正解です！ 3ポイント獲得しました。' : '残念、不正解です。') + '</strong>' +
+        '<p>正解：' + question.options[question.answer] + '</p>' +
+        '<p>' + question.explanation + '</p>' +
+        (isCorrect ? '<p class="quiz-points">現在の合計ポイント：' + points + ' pt</p>' :
+          '<p>この問題でのポイント獲得はありません。</p>') +
+        '<p>この回答権は使用済みです。次の問題に回答するには、別の二次元バーコードを読み取ってください。</p>' +
+        '<button type="button" id="nextQuizButton">次へ</button>';
+
+      document.getElementById('nextQuizButton').addEventListener(
+        'click',
+        renderQuiz
+      );
     }
 
 
@@ -1797,7 +2201,7 @@
       function() {
 
         const result = confirm(
-          'ポイント、読み取り履歴、景品交換履歴をすべてリセットします。よろしいですか？'
+          'ポイント、二次元バーコードの読み取り履歴、クイズの回答履歴、景品交換履歴をすべてリセットします。よろしいですか？'
         );
 
         if (!result) {
@@ -1807,10 +2211,14 @@
         points = 0;
         scannedCodes.clear();
         exchangeHistory = [];
+        quizAnsweredQuestions.clear();
+        quizCorrectQuestions.clear();
 
         localStorage.removeItem('points');
         localStorage.removeItem('scannedCodes');
         localStorage.removeItem('exchangeHistory');
+        localStorage.removeItem('quizAnsweredQuestions');
+        localStorage.removeItem('quizCorrectQuestions');
 
         // ポイントと達成率を更新
         updatePoints();
